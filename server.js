@@ -212,8 +212,31 @@ const siteOrigin = (req) =>
   process.env.PUBLIC_URL ||
   `${req.headers["x-forwarded-proto"] || req.protocol}://${req.get("host")}`;
 
+// The booking page is private: it only opens with the secret key from the link
+// you share (Railway → Variables → BOOKING_ACCESS_KEY). Without it, /book looks
+// like any missing page and the booking API refuses requests.
+const crypto = require("crypto");
+const BOOKING_KEY = (process.env.BOOKING_ACCESS_KEY || "").trim();
+function hasKey(req) {
+  const given = String(req.query.k || req.get("x-booking-key") || "");
+  if (!BOOKING_KEY || given.length !== BOOKING_KEY.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(given), Buffer.from(BOOKING_KEY));
+}
+const notFound = (res) => res.status(404).sendFile(path.join(PUBLIC_DIR, "index.html"));
+function sendBookPage(req, res) {
+  // Cancel links from confirmation emails work without the key; they carry
+  // their own private code for one booking.
+  if (!hasKey(req) && !req.query.cancel) return notFound(res);
+  res.set("Cache-Control", "no-store");
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.set("Referrer-Policy", "no-referrer");
+  res.sendFile(path.join(PUBLIC_DIR, "book.html"));
+}
+app.get(["/book", "/book.html"], sendBookPage);
+
 app.get("/api/booking/slots", (req, res) => {
   res.set("Cache-Control", "no-store");
+  if (!hasKey(req)) return res.status(404).json({ error: "Not found" });
   try {
     res.json(bookings.slots());
   } catch (err) {
@@ -226,6 +249,7 @@ app.post("/api/booking", async (req, res) => {
   res.set("Cache-Control", "no-store");
   const body = req.body || {};
   // Hidden field that people never see; bots that fill it in are ignored.
+  if (!hasKey(req)) return res.status(404).json({ error: "Not found" });
   if (body.website) return res.json({ ok: true });
   if (limited(req)) return res.status(429).json({ error: "Too many attempts. Please try again in an hour." });
   try {

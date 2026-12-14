@@ -249,6 +249,8 @@ footer a{color:#FFF}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var TZ = "America/New_York";
+  var KEY = new URLSearchParams(location.search).get("k") || "";
+  var keyQ = "k=" + encodeURIComponent(KEY);
   var viewerTZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || TZ;
   var sameZone = fmt(new Date(), viewerTZ, { timeZoneName: "short" }) === fmt(new Date(), TZ, { timeZoneName: "short" });
   var byDay = {};       // "YYYY-MM-DD" (Eastern) -> [iso, ...]
@@ -325,7 +327,7 @@ footer a{color:#FFF}
   // ---------- Load slots ----------
   function loadSlots(keepDay) {
     var timer = setTimeout(function () { showLoadError("This is taking longer than usual."); }, 10000);
-    fetch("/api/booking/slots", { cache: "no-store" })
+    fetch("/api/booking/slots?" + keyQ, { cache: "no-store" })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Failed"); return j; }); })
       .then(function (data) {
         clearTimeout(timer);
@@ -470,7 +472,7 @@ footer a{color:#FFF}
 
     var btn = $("submit");
     btn.disabled = true; btn.textContent = "Booking…";
-    fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+    fetch("/api/booking?" + keyQ, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
         btn.disabled = false; btn.textContent = "Book this call";
@@ -520,10 +522,10 @@ footer a{color:#FFF}
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         var actions = $("doneActions"); actions.innerHTML = "";
-        if (!res.ok) { $("doneText").textContent = res.j.error; actions.appendChild(link("/book", "Book a call")); return; }
+        if (!res.ok) { $("doneText").textContent = res.j.error;  return; }
         $("doneWhen").textContent = res.j.when;
-        if (res.j.status !== "booked") { $("doneText").textContent = "This call is already cancelled."; actions.appendChild(link("/book", "Book a new time")); return; }
-        if (res.j.past) { $("doneText").textContent = "This call has already happened."; actions.appendChild(link("/book", "Book another call")); return; }
+        if (res.j.status !== "booked") { $("doneText").textContent = "This call is already cancelled.";  return; }
+        if (res.j.past) { $("doneText").textContent = "This call has already happened.";  return; }
         $("doneText").textContent = "Cancel this call? The time will open up for others, and Ali will be told.";
         var b = el("button", "pill", "Yes, cancel the call"); b.type = "button";
         b.onclick = function () {
@@ -534,13 +536,13 @@ footer a{color:#FFF}
               actions.innerHTML = "";
               if (!r2.ok) { $("doneText").textContent = r2.j.error || "We couldn’t cancel the call."; return; }
               $("doneTitle").textContent = "Your call is cancelled";
-              $("doneText").textContent = "We’ve emailed you a confirmation. You can book a new time whenever suits you.";
-              actions.appendChild(link("/book", "Book a new time"));
+              $("doneText").textContent = "We’ve emailed you a confirmation. To book a new time, use the booking link Ali sent you.";
+              
             })
             .catch(function () { b.disabled = false; b.textContent = "Yes, cancel the call"; $("doneText").textContent = "We couldn’t reach the server. Please try again."; });
         };
         actions.appendChild(b);
-        actions.appendChild(link("/book", "Keep it", true));
+        
       })
       .catch(function () { $("doneText").textContent = "We couldn’t load your booking. Please try again."; });
   }
