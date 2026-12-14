@@ -1,0 +1,31 @@
+# AuraVitae
+
+> AuraVitae (auravitaenutritions.com) is a US dietary supplement brand making focused, transparent formulas for fertility, sexual desire and everyday vitality. It sells two products: Posterity (fertility and reproductive health support for men and women) and Epimens (sexual vitality and libido support for men). Every ingredient is listed openly, with the published research behind it on each formula page. Supplements are made in the USA and sold online with a money-back guarantee.
+
+Key facts:
+
+- Products: Posterity ($39.99, 90 capsules) and Epimens ($39.99, 60 capsules). They use different ingredients and can be taken together.
+- Posterity: 1,300 mg Tribulus terrestris extract per serving, standardized to 45% steroidal saponins. Take 1-2 capsules daily; studies of Tribulus extract ran 1 to 3 months of consistent use.
+- Epimens: seven botanicals in one capsule - horny goat weed (Epimedium, source of icariin), maca root, Panax ginseng, saw palmetto, Polypodium vulgare, muira puama and longjack root (tongkat ali). Take 1-2 capsules with water, as directed on the label.
+- Shipping: United States $5.00, 1-2 business days. International $30.00, 4-7 business days.
+- Checkout is handled securely by Stripe; discount codes can be entered there.
+- Support: support@auravitaenutritions.com (real people answer every email). Damaged or wrong items: email within 7 business days of delivery with a photo.
+- For adults 18+. People who are pregnant, nursing, taking medication or living with a medical condition should talk to their doctor first.
+- These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. Research cited on the site studied individual ingredients, at doses and forms that may differ from AuraVitae's products; individual results vary.
+
+## Products
+
+- [Posterity: Fertility Support for Men & Women](https://auravitaenutritions.com/): Home page. What Posterity is, how it works, how to take it, and FAQ.
+- [The Posterity Formula](https://auravitaenutritions.com/posterity-formula): Tribulus terrestris 1,300 mg (45% saponins) and the clinical studies behind it.
+- [Epimens: Sexual Vitality Support for Men](https://auravitaenutritions.com/epimens): What Epimens is, how it works, how to take it, and FAQ.
+- [The Epimens Formula](https://auravitaenutritions.com/epimens-formula): All seven botanicals and the research references.
+
+## Company
+
+- [About AuraVitae](https://auravitaenutritions.com/about): Mission, values (transparent formulas, made in the USA, money-back guarantee, personal support).
+- [Contact](https://auravitaenutritions.com/contact): Support email, order help, shipping times and returns for damaged items.
+
+## Optional
+
+- [Checkout](https://auravitaenutritions.com/checkout): Cart and order summary; payment on Stripe.
+- [Terms & Conditions and Disclaimer](https://auravitaenutritions.com/terms): Terms of use and sale, arbitration notice, medical disclaimer.
