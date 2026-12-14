@@ -78,8 +78,6 @@ main{max-width:1080px;margin:0 auto;padding:56px 24px 96px}
 .form.show{display:block}
 .chosen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--sand);border-radius:16px;padding:16px 20px;margin-bottom:24px}
 .chosen strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.chosen.none{background:#FFF;border:1.5px dashed #C9D0D5}
-.chosen.none strong{color:var(--ink-2)}
 .chosen span{font-size:14px;color:var(--ink-2)}
 .linkish{background:none;border:0;color:var(--gold);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
@@ -201,9 +199,9 @@ footer a{color:#FFF}
     </div>
 
     <form id="form" class="form" novalidate>
-      <div class="chosen none" id="chosen">
-        <div><strong id="chosenWhen">No time picked yet</strong><span id="chosenLocal">Choose a day and time above, then fill in your details.</span></div>
-        <button type="button" class="linkish" id="changeTime">Choose a time</button>
+      <div class="chosen">
+        <div><strong id="chosenWhen"></strong><span id="chosenLocal"></span></div>
+        <button type="button" class="linkish" id="changeTime">Change time</button>
       </div>
       <div class="alert" id="formAlert" role="alert"></div>
       <div class="grid">
@@ -346,7 +344,6 @@ footer a{color:#FFF}
           t.appendChild(e);
           return;
         }
-        $("form").classList.add("show");
         var first = keepDay && byDay[keepDay] ? keepDay : dayKeys[0];
         var a = first.split("-");
         view = { y: +a[0], m: +a[1] };
@@ -436,20 +433,12 @@ footer a{color:#FFF}
     $("chosenWhen").textContent = longDay(keyOf(iso)) + ", " + timeET(iso) + " – " + timeET(end) + " ET";
     $("chosenLocal").textContent = sameZone ? "30-minute phone call" : timeLocal(iso) + " your time · 30-minute phone call";
     $("formAlert").textContent = "";
-    $("chosen").classList.remove("none");
-    $("changeTime").textContent = "Change time";
     var f = $("form");
     var wasHidden = !f.classList.contains("show");
     f.classList.add("show");
     if (wasHidden) { f.classList.remove("reveal"); void f.offsetWidth; f.classList.add("reveal"); }
     f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    setTimeout(function () { if (!$("f-name").value) $("f-name").focus({ preventScroll: true }); }, 350);
-  }
-  function resetChosen() {
-    $("chosen").classList.add("none");
-    $("chosenWhen").textContent = "No time picked yet";
-    $("chosenLocal").textContent = "Choose a day and time above, then fill in your details.";
-    $("changeTime").textContent = "Choose a time";
+    setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 350);
   }
   $("changeTime").onclick = function () {
     var p = document.querySelector('.time[aria-pressed="true"]') || document.querySelector(".day[aria-pressed='true']");
@@ -479,12 +468,7 @@ footer a{color:#FFF}
     fields.forEach(function (n) { setErr(n, local[n]); });
     var firstBad = fields.filter(function (n) { return local[n]; })[0];
     if (firstBad) { $("f-" + firstBad).focus(); return; }
-    if (!selectedSlot) {
-      $("formAlert").textContent = "Please pick a day and time above first.";
-      $("picker").scrollIntoView({ behavior: "smooth", block: "start" });
-      var firstTime = document.querySelector(".time"); if (firstTime) firstTime.focus({ preventScroll: true });
-      return;
-    }
+    if (!selectedSlot) { $("formAlert").textContent = "Pick a time first."; return; }
 
     var btn = $("submit");
     btn.disabled = true; btn.textContent = "Booking…";
@@ -499,7 +483,7 @@ footer a{color:#FFF}
           if (bad) $("f-" + bad).focus();
         }
         $("formAlert").textContent = res.j.error || "Something went wrong. Please try again.";
-        if (res.status === 409) { selectedSlot = null; resetChosen(); loadSlots(selectedDay); setTimeout(function(){ $("picker").scrollIntoView({ block: "start" }); var a = document.querySelector(".time"); if (a) a.focus({ preventScroll: true }); }, 400); showToast(res.j.error); }
+        if (res.status === 409) { selectedSlot = null; $("form").classList.remove("show"); loadSlots(selectedDay); setTimeout(function(){ $("picker").scrollIntoView({ block: "start" }); var a = document.querySelector(".time"); if (a) a.focus({ preventScroll: true }); }, 400); showToast(res.j.error); }
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = "Book this call";
