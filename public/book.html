@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call with Ali Salameh | AuraVitae</title>
+<meta name="description" content="Book a 30-minute phone call with Ali Salameh of AuraVitae Nutritions. Weekdays, 12–6 PM Eastern Time.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://auravitaenutritions.com/book">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+:root{--ink:#14202B;--ink-2:#4A5560;--ink-3:#5B6770;--line:#E3E7EA;--wash:#F6F8F9;--sand:#F3F2EF;--gold:#7A5C14;--gold-deep:#5C4610;--black:#111111;--ok:#1F6B4A;--err:#A2281F}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{overflow-x:clip}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#FFFFFF;-webkit-font-smoothing:antialiased}
+::selection{background:#EADFC4;color:var(--ink)}
+a{color:var(--gold);text-underline-offset:3px}a:hover{color:var(--gold-deep)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--black);color:#FFF;padding:10px 16px;border-radius:999px;z-index:10;text-decoration:none}
+.skip:focus{top:12px}
+
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .in{max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-head img{height:48px;width:auto;display:block}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--black);color:#FFF;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;min-height:44px}
+.pill:hover{background:#2A2F35;color:#FFF}
+.pill[disabled]{background:#8A9097;cursor:not-allowed}
+.pill.ghost{background:transparent;color:var(--ink);border:1.5px solid #C9D0D5}
+.pill.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+
+main{max-width:1080px;margin:0 auto;padding:56px 24px 96px}
+.intro{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:40px}
+.intro img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block}
+.intro h1{margin:0 0 6px;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.02em}
+.intro p{margin:0;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px;color:var(--ink-3)}
+.facts span{display:inline-flex;align-items:center;gap:7px}
+.facts svg{flex:none}
+
+.card{border:1px solid var(--line);border-radius:24px;background:#FFF;box-shadow:0 12px 32px rgba(20,32,43,0.06)}
+.picker{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.pane{padding:28px}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane h2{margin:0 0 4px;font-size:20px;font-weight:600}
+.sub{margin:0 0 20px;font-size:14px;color:var(--ink-3)}
+
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month strong{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;font-weight:600}
+.nav{display:flex;gap:6px}
+.icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:#FFF;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icon-btn:hover:not([disabled]){border-color:var(--ink)}
+.icon-btn[disabled]{opacity:.35;cursor:not-allowed}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);text-align:center;padding:4px 0}
+.day{aspect-ratio:1;min-height:40px;border-radius:14px;border:0;background:transparent;font:500 15px Inter,sans-serif;color:#A3ABB1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-variant-numeric:tabular-nums;padding:0}
+.day.open{background:var(--sand);color:var(--ink);cursor:pointer;font-weight:600}
+.day.open::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.day.open:hover{background:#E8E4DA}
+.day[aria-pressed="true"]{background:var(--ink);color:#FFF}
+.day[aria-pressed="true"]::after{background:#E9C66A}
+.day.today{box-shadow:inset 0 0 0 1.5px #C9D0D5}
+
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:432px;overflow:auto;padding:2px}
+.time{border:1.5px solid #D3D9DD;background:#FFF;border-radius:14px;padding:12px 14px;font:600 16px Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums;min-height:48px}
+.time small{font-weight:500;font-size:12.5px;color:var(--ink-3)}
+.time:hover{border-color:var(--ink)}
+.time[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#FFF}
+.time[aria-pressed="true"] small{color:#C9D2D8}
+.empty{border:1px dashed #D3D9DD;border-radius:16px;padding:28px 20px;text-align:center;color:var(--ink-3);font-size:15px;line-height:1.55}
+.tzline{margin-top:16px;font-size:13px;color:var(--ink-3);line-height:1.5}
+
+.form{display:none;padding:32px 28px 28px;border-top:1px solid var(--line)}
+.form.show{display:block}
+.chosen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--sand);border-radius:16px;padding:16px 20px;margin-bottom:24px}
+.chosen strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.chosen span{font-size:14px;color:var(--ink-2)}
+.linkish{background:none;border:0;color:var(--gold);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600}
+label .opt{font-weight:400;color:var(--ink-3)}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);border:1.5px solid #C9D0D5;border-radius:12px;padding:12px 14px;background:#FFF;width:100%;caret-color:var(--gold)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input:hover,textarea:hover{border-color:#9AA5AD}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(122,92,20,.28);border-radius:12px}
+input[aria-invalid="true"]{border-color:var(--err)}
+.err{font-size:13.5px;color:var(--err);min-height:0}
+.err:empty{display:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+.note{font-size:13.5px;color:var(--ink-3);line-height:1.5;max-width:52ch}
+.alert{border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:18px;background:#FBEDEC;color:var(--err);border:1px solid #F0C9C5}
+.alert:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.done{padding:48px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.check{width:64px;height:64px;border-radius:50%;background:#E6F1EC;display:grid;place-items:center}
+.done h2{margin:0;font-size:30px;font-weight:600}
+.done p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:52ch}
+.done .when{font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.loading{padding:56px 24px;text-align:center;color:var(--ink-3)}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reveal{animation:rise .45s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}.spin{animation-duration:2.4s}}
+
+footer{background:var(--ink);color:#C9D2D8}
+footer .in{max-width:1240px;margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px}
+footer img{height:44px;width:auto;display:block}
+footer a{color:#FFF}
+
+@media (max-width:860px){
+  main{padding:36px 18px 72px}
+  .intro{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
+  .intro img{width:60px;height:60px}
+  .intro h1{font-size:32px}
+  .picker{grid-template-columns:1fr}
+  .pane{padding:22px 18px}
+  .pane+.pane{border-left:0;border-top:1px solid var(--line)}
+  .times{max-height:none}
+  .form{padding:24px 18px}
+  .grid{grid-template-columns:1fr}
+  .site-head .in{padding:12px 18px}
+  .site-head img{height:40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#booking">Skip to booking</a>
+<header class="site-head">
+  <div class="in">
+    <a href="/" aria-label="AuraVitae home"><img src="/images/logo-dark.png" alt="AuraVitae" width="153" height="48"></a>
+    <a class="pill ghost" href="mailto:ali.salameh@auravitaenutritions.com">Email instead</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro">
+    <img src="/images/ali-salameh.jpg" alt="Ali Salameh" width="72" height="72">
+    <div>
+      <h1>Book a call with Ali Salameh</h1>
+      <p>Pick a time that suits you. Ali will call you on the number you give, to talk through private-label manufacturing and partnership with AuraVitae Nutritions.</p>
+      <div class="facts">
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</span>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Phone call</span>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Mon–Fri, 12–6 PM Eastern</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="booking" class="card" tabindex="-1">
+    <div id="loading" class="loading" role="status"><div class="spin" aria-hidden="true"></div>Loading available times…</div>
+
+    <div id="picker" class="picker" hidden>
+      <div class="pane">
+        <h2>Choose a day</h2>
+        <p class="sub">Days with a dot have open times.</p>
+        <div class="month">
+          <strong id="monthLabel" aria-live="polite"></strong>
+          <div class="nav">
+            <button class="icon-btn" id="prevMonth" type="button" aria-label="Previous month"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="icon-btn" id="nextMonth" type="button" aria-label="Next month"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="days" id="days" role="group" aria-label="Days"></div>
+      </div>
+      <div class="pane">
+        <h2 id="timesTitle">Choose a time</h2>
+        <p class="sub" id="timesSub">Times are shown in Eastern Time.</p>
+        <div class="times" id="times" role="group" aria-labelledby="timesTitle"></div>
+        <p class="tzline" id="tzline"></p>
+      </div>
+    </div>
+
+    <form id="form" class="form" novalidate>
+      <div class="chosen">
+        <div><strong id="chosenWhen"></strong><span id="chosenLocal"></span></div>
+        <button type="button" class="linkish" id="changeTime">Change time</button>
+      </div>
+      <div class="alert" id="formAlert" role="alert"></div>
+      <div class="grid">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required aria-describedby="e-company"><span class="err" id="e-company"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div class="field"><label for="f-phone">Phone number Ali should call</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 123 4567" aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
+        <div class="field full"><label for="f-topic">What would you like to cover? <span class="opt">(optional)</span></label><textarea id="f-topic" name="topic" maxlength="1000" placeholder="For example: MOQs, pricing tiers, export documents for the UAE"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <div class="actions">
+        <button class="pill" id="submit" type="submit">Book this call</button>
+        <p class="note">You’ll get a confirmation email with a calendar invite and a link to cancel if plans change.</p>
+      </div>
+    </form>
+
+    <div id="done" class="done" hidden tabindex="-1">
+      <div class="check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h2 id="doneTitle">You’re booked</h2>
+      <p class="when" id="doneWhen"></p>
+      <p id="doneText">Ali will call you at the number you gave. A confirmation with a calendar invite is on its way to your inbox.</p>
+      <div class="actions" id="doneActions" style="justify-content:center"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <img src="/images/logo-light.png" alt="AuraVitae" width="140" height="44">
+    <span>Questions? <a href="mailto:ali.salameh@auravitaenutritions.com">ali.salameh@auravitaenutritions.com</a> · (704) 615-7872</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var TZ = "America/New_York";
+  var viewerTZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || TZ;
+  var sameZone = fmt(new Date(), viewerTZ, { timeZoneName: "short" }) === fmt(new Date(), TZ, { timeZoneName: "short" });
+  var byDay = {};       // "YYYY-MM-DD" (Eastern) -> [iso, ...]
+  var dayKeys = [];
+  var view = null;      // {y, m} month on screen
+  var selectedDay = null, selectedSlot = null;
+
+  function fmt(d, tz, opts) {
+    var o = Object.assign({ timeZone: tz }, opts);
+    return new Intl.DateTimeFormat("en-US", o).format(d);
+  }
+  function keyOf(iso) {
+    var p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date(iso)).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day;
+  }
+  function timeET(iso) { return fmt(new Date(iso), TZ, { hour: "numeric", minute: "2-digit" }); }
+  function timeLocal(iso) { return fmt(new Date(iso), viewerTZ, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }); }
+  function longDay(key) {
+    var a = key.split("-");
+    return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2], 12)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ---------- Cancel mode ----------
+  var cancelCode = new URLSearchParams(location.search).get("cancel");
+  if (cancelCode) return startCancel(cancelCode);
+
+  // ---------- Load slots ----------
+  function loadSlots(keepDay) {
+    var timer = setTimeout(function () { showLoadError("This is taking longer than usual."); }, 10000);
+    fetch("/api/booking/slots", { cache: "no-store" })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Failed"); return j; }); })
+      .then(function (data) {
+        clearTimeout(timer);
+        byDay = {};
+        data.slots.forEach(function (iso) { var k = keyOf(iso); (byDay[k] = byDay[k] || []).push(iso); });
+        dayKeys = Object.keys(byDay).sort();
+        $("loading").hidden = true;
+        $("picker").hidden = false;
+        if (!dayKeys.length) {
+          $("days").innerHTML = "";
+          renderMonth(todayParts());
+          var t = $("times"); t.innerHTML = "";
+          var e = el("div", "empty", "All times in the next three weeks are taken. Please email ali.salameh@auravitaenutritions.com and Ali will find a time with you.");
+          t.appendChild(e);
+          return;
+        }
+        var first = keepDay && byDay[keepDay] ? keepDay : dayKeys[0];
+        var a = first.split("-");
+        view = { y: +a[0], m: +a[1] };
+        selectDay(first, false);
+      })
+      .catch(function (err) { clearTimeout(timer); showLoadError(err.message); });
+  }
+  function showLoadError(msg) {
+    var box = $("loading");
+    box.hidden = false; $("picker").hidden = true;
+    box.innerHTML = "";
+    box.appendChild(el("p", null, "We couldn’t load the calendar. " + (msg && msg !== "Failed" ? msg : "")));
+    var b = el("button", "pill", "Try again"); b.type = "button";
+    b.onclick = function () { box.innerHTML = '<div class="spin" aria-hidden="true"></div>Loading available times…'; loadSlots(); };
+    box.appendChild(b);
+  }
+  function todayParts() { var k = keyOf(new Date().toISOString()).split("-"); return { y: +k[0], m: +k[1] }; }
+
+  // ---------- Calendar ----------
+  function renderMonth(v) {
+    view = v;
+    var label = new Date(Date.UTC(v.y, v.m - 1, 1, 12)).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" });
+    $("monthLabel").textContent = label;
+    var days = $("days"); days.innerHTML = "";
+    var firstDow = new Date(Date.UTC(v.y, v.m - 1, 1, 12)).getUTCDay();
+    var count = new Date(Date.UTC(v.y, v.m, 0, 12)).getUTCDate();
+    var todayKey = keyOf(new Date().toISOString());
+    for (var i = 0; i < firstDow; i++) days.appendChild(el("span"));
+    for (var d = 1; d <= count; d++) {
+      var key = v.y + "-" + String(v.m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      var open = !!byDay[key];
+      var b = el("button", "day" + (open ? " open" : "") + (key === todayKey ? " today" : ""));
+      b.type = "button";
+      b.textContent = d;
+      b.dataset.key = key;
+      if (open) {
+        b.setAttribute("aria-pressed", key === selectedDay ? "true" : "false");
+        b.setAttribute("aria-label", longDay(key) + ", " + byDay[key].length + " times open");
+        b.onclick = function () { selectDay(this.dataset.key, true); };
+      } else {
+        b.disabled = true;
+        b.setAttribute("aria-label", longDay(key) + ", unavailable");
+      }
+      days.appendChild(b);
+    }
+    var monthKey = v.y * 12 + v.m;
+    var keys = dayKeys.map(function (k) { var a = k.split("-"); return +a[0] * 12 + +a[1]; });
+    $("prevMonth").disabled = !keys.some(function (x) { return x < monthKey; });
+    $("nextMonth").disabled = !keys.some(function (x) { return x > monthKey; });
+  }
+  $("prevMonth").onclick = function () { stepMonth(-1); };
+  $("nextMonth").onclick = function () { stepMonth(1); };
+  function stepMonth(n) {
+    var m = view.m + n, y = view.y;
+    if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+    renderMonth({ y: y, m: m });
+  }
+
+  function selectDay(key, focusTimes) {
+    selectedDay = key;
+    var a = key.split("-");
+    renderMonth({ y: +a[0], m: +a[1] });
+    $("timesTitle").textContent = longDay(key);
+    $("timesSub").textContent = byDay[key].length + " times open · Eastern Time";
+    var t = $("times"); t.innerHTML = "";
+    byDay[key].forEach(function (iso) {
+      var b = el("button", "time");
+      b.type = "button";
+      b.setAttribute("aria-pressed", iso === selectedSlot ? "true" : "false");
+      b.appendChild(document.createTextNode(timeET(iso)));
+      if (!sameZone) b.appendChild(el("small", null, timeLocal(iso) + " your time"));
+      b.setAttribute("aria-label", timeET(iso) + " Eastern" + (sameZone ? "" : ", " + timeLocal(iso) + " your time"));
+      b.onclick = function () { chooseSlot(iso); };
+      t.appendChild(b);
+    });
+    t.classList.remove("reveal"); void t.offsetWidth; t.classList.add("reveal");
+    $("tzline").textContent = sameZone ? "" : "Your time zone looks like " + viewerTZ.replace(/_/g, " ") + ". Each time shows both.";
+    if (focusTimes && t.firstChild) t.firstChild.focus({ preventScroll: true });
+  }
+
+  // ---------- Form ----------
+  function chooseSlot(iso) {
+    selectedSlot = iso;
+    Array.prototype.forEach.call($("times").children, function (b) { b.setAttribute("aria-pressed", "false"); });
+    var btn = Array.prototype.find.call($("times").children, function (b) { return b.textContent.indexOf(timeET(iso)) === 0; });
+    if (btn) btn.setAttribute("aria-pressed", "true");
+    var end = new Date(Date.parse(iso) + 30 * 60000).toISOString();
+    $("chosenWhen").textContent = longDay(keyOf(iso)) + ", " + timeET(iso) + " – " + timeET(end) + " ET";
+    $("chosenLocal").textContent = sameZone ? "30-minute phone call" : timeLocal(iso) + " your time · 30-minute phone call";
+    $("formAlert").textContent = "";
+    var f = $("form");
+    var wasHidden = !f.classList.contains("show");
+    f.classList.add("show");
+    if (wasHidden) { f.classList.remove("reveal"); void f.offsetWidth; f.classList.add("reveal"); }
+    f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 350);
+  }
+  $("changeTime").onclick = function () {
+    var p = document.querySelector('.time[aria-pressed="true"]') || document.querySelector(".day[aria-pressed='true']");
+    $("picker").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (p) p.focus({ preventScroll: true });
+  };
+
+  var fields = ["name", "company", "email", "phone"];
+  function setErr(name, msg) {
+    var i = $("f-" + name), e = $("e-" + name);
+    if (!i || !e) return;
+    e.textContent = msg || "";
+    if (msg) i.setAttribute("aria-invalid", "true"); else i.removeAttribute("aria-invalid");
+  }
+  fields.forEach(function (n) { $("f-" + n).addEventListener("input", function () { setErr(n, ""); }); });
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    $("formAlert").textContent = "";
+    var data = { start: selectedSlot };
+    ["name", "company", "email", "phone", "topic", "website"].forEach(function (n) { data[n] = $("f-" + n).value; });
+    var local = {};
+    if (!data.name.trim()) local.name = "Enter your name.";
+    if (!data.company.trim()) local.company = "Enter your company.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) local.email = "Enter a valid email, like name@company.com.";
+    if (data.phone.replace(/\D/g, "").length < 7) local.phone = "Enter a phone number Ali can call, with country code if outside the US.";
+    fields.forEach(function (n) { setErr(n, local[n]); });
+    var firstBad = fields.filter(function (n) { return local[n]; })[0];
+    if (firstBad) { $("f-" + firstBad).focus(); return; }
+    if (!selectedSlot) { $("formAlert").textContent = "Pick a time first."; return; }
+
+    var btn = $("submit");
+    btn.disabled = true; btn.textContent = "Booking…";
+    fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = "Book this call";
+        if (res.ok) return showDone(selectedSlot);
+        if (res.j.fields) {
+          fields.forEach(function (n) { setErr(n, res.j.fields[n]); });
+          var bad = fields.filter(function (n) { return res.j.fields[n]; })[0];
+          if (bad) $("f-" + bad).focus();
+        }
+        $("formAlert").textContent = res.j.error || "Something went wrong. Please try again.";
+        if (res.status === 409) { selectedSlot = null; $("form").classList.remove("show"); loadSlots(selectedDay); setTimeout(function(){ $("picker").scrollIntoView({ block: "start" }); var a = document.querySelector(".time"); if (a) a.focus({ preventScroll: true }); }, 400); showToast(res.j.error); }
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Book this call";
+        $("formAlert").textContent = "We couldn’t reach the server. Check your connection and try again.";
+      });
+  });
+
+  function showToast(msg) {
+    var t = $("times");
+    var n = el("div", "alert", msg); n.setAttribute("role", "alert");
+    t.parentNode.insertBefore(n, t);
+    setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 8000);
+  }
+
+  function showDone(iso) {
+    $("picker").hidden = true;
+    $("form").classList.remove("show");
+    var end = new Date(Date.parse(iso) + 30 * 60000).toISOString();
+    $("doneWhen").textContent = longDay(keyOf(iso)) + ", " + timeET(iso) + " – " + timeET(end) + " ET" + (sameZone ? "" : " (" + timeLocal(iso) + " your time)");
+    var d = $("done"); d.hidden = false; d.classList.add("reveal");
+    $("booking").scrollIntoView({ block: "start" });
+    d.focus({ preventScroll: true });
+  }
+
+  loadSlots();
+
+  // ---------- Cancel flow ----------
+  function startCancel(code) {
+    $("loading").hidden = true;
+    var d = $("done"); d.hidden = false;
+    $("doneTitle").textContent = "Cancel your call";
+    $("doneText").textContent = "Checking your booking…";
+    $("doneWhen").textContent = "";
+    d.querySelector(".check").style.display = "none";
+    fetch("/api/booking/lookup?code=" + encodeURIComponent(code), { cache: "no-store" })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        var actions = $("doneActions"); actions.innerHTML = "";
+        if (!res.ok) { $("doneText").textContent = res.j.error; actions.appendChild(link("/book", "Book a call")); return; }
+        $("doneWhen").textContent = res.j.when;
+        if (res.j.status !== "booked") { $("doneText").textContent = "This call is already cancelled."; actions.appendChild(link("/book", "Book a new time")); return; }
+        if (res.j.past) { $("doneText").textContent = "This call has already happened."; actions.appendChild(link("/book", "Book another call")); return; }
+        $("doneText").textContent = "Cancel this call? The time will open up for others, and Ali will be told.";
+        var b = el("button", "pill", "Yes, cancel the call"); b.type = "button";
+        b.onclick = function () {
+          b.disabled = true; b.textContent = "Cancelling…";
+          fetch("/api/booking/cancel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code }) })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (r2) {
+              actions.innerHTML = "";
+              if (!r2.ok) { $("doneText").textContent = r2.j.error || "We couldn’t cancel the call."; return; }
+              $("doneTitle").textContent = "Your call is cancelled";
+              $("doneText").textContent = "We’ve emailed you a confirmation. You can book a new time whenever suits you.";
+              actions.appendChild(link("/book", "Book a new time"));
+            })
+            .catch(function () { b.disabled = false; b.textContent = "Yes, cancel the call"; $("doneText").textContent = "We couldn’t reach the server. Please try again."; });
+        };
+        actions.appendChild(b);
+        actions.appendChild(link("/book", "Keep it", true));
+      })
+      .catch(function () { $("doneText").textContent = "We couldn’t load your booking. Please try again."; });
+  }
+  function link(href, text, ghost) { var a = el("a", "pill" + (ghost ? " ghost" : ""), text); a.href = href; return a; }
+})();
+</script>
+</body>
+</html>

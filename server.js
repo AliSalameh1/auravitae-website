@@ -195,6 +195,66 @@ app.post("/api/checkout", async (req, res) => {
   }
 });
 
+// ---- Call booking (/book) ----
+const bookings = require("./lib/bookings");
+// A light limit on new bookings and cancellations: 10 per address per hour.
+const hits = new Map();
+function limited(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 3600000);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > 10;
+}
+const siteOrigin = (req) =>
+  process.env.PUBLIC_URL ||
+  `${req.headers["x-forwarded-proto"] || req.protocol}://${req.get("host")}`;
+
+app.get("/api/booking/slots", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    res.json(bookings.slots());
+  } catch (err) {
+    console.error("[booking] slots failed:", err.message);
+    res.status(500).json({ error: "We couldn’t load the calendar. Please refresh the page." });
+  }
+});
+
+app.post("/api/booking", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const body = req.body || {};
+  // Hidden field that people never see; bots that fill it in are ignored.
+  if (body.website) return res.json({ ok: true });
+  if (limited(req)) return res.status(429).json({ error: "Too many attempts. Please try again in an hour." });
+  try {
+    const r = await bookings.create(body, siteOrigin(req));
+    res.status(r.status).json(r.body);
+  } catch (err) {
+    console.error("[booking] create failed:", err.message);
+    res.status(500).json({ error: "We couldn’t save your booking. Please try again." });
+  }
+});
+
+app.get("/api/booking/lookup", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const r = bookings.lookup(req.query.code);
+  res.status(r.status).json(r.body);
+});
+
+app.post("/api/booking/cancel", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (limited(req)) return res.status(429).json({ error: "Too many attempts. Please try again in an hour." });
+  try {
+    const r = await bookings.cancel((req.body || {}).code);
+    res.status(r.status).json(r.body);
+  } catch (err) {
+    console.error("[booking] cancel failed:", err.message);
+    res.status(500).json({ error: "We couldn’t cancel the call. Please reply to your confirmation email instead." });
+  }
+});
+
 // Serve pages and images. "extensions" lets /epimens load epimens.html.
 app.use(
   express.static(PUBLIC_DIR, {
