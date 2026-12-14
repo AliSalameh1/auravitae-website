@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /api/
+
+Sitemap: https://auravitaenutritions.com/sitemap.xml
