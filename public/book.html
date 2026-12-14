@@ -195,7 +195,6 @@ footer a{color:#FFF}
         <h2 id="timesTitle">Choose a time</h2>
         <p class="sub" id="timesSub">Times are shown in Eastern Time.</p>
         <div class="times" id="times" role="group" aria-labelledby="timesTitle"></div>
-        <p class="tzline" id="tzline"></p>
       </div>
     </div>
 
@@ -419,7 +418,6 @@ footer a{color:#FFF}
       t.appendChild(b);
     });
     t.classList.remove("reveal"); void t.offsetWidth; t.classList.add("reveal");
-    $("tzline").textContent = sameZone ? "" : "Your time zone looks like " + viewerTZ.replace(/_/g, " ") + ". Each time shows both.";
     if (focusTimes && t.firstChild) t.firstChild.focus({ preventScroll: true });
   }
 
