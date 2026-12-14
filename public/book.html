@@ -96,6 +96,20 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .note{font-size:13.5px;color:var(--ink-3);line-height:1.5;max-width:52ch}
 .alert{border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:18px;background:#FBEDEC;color:var(--err);border:1px solid #F0C9C5}
 .alert:empty{display:none}
+.hint{font-size:13px;color:var(--ink-3);line-height:1.45}
+select{font:16px Inter,sans-serif;color:var(--ink);border:1.5px solid #C9D0D5;border-radius:12px;padding:12px 40px 12px 14px;background:#FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314202B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;width:100%}
+select:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(122,92,20,.28)}
+.intl{margin-top:24px;border:1px solid var(--line);border-radius:24px;background:var(--wash);padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.intl h2{margin:0 0 8px;font-size:20px;font-weight:600}
+.intl p{margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.intl p:last-child{margin-bottom:0}
+.zones{width:100%;border-collapse:collapse;font-size:15px;background:#FFF;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.zones th,.zones td{text-align:left;padding:11px 16px;border-top:1px solid var(--line)}
+.zones tr:first-child th,.zones tr:first-child td{border-top:0}
+.zones th{font-weight:500;color:var(--ink-2)}
+.zones td{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.zones tr.you th,.zones tr.you td{background:#FBF6E9}
+.zcap{margin:10px 4px 0 !important;font-size:13px !important;color:var(--ink-3) !important}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 .done{padding:48px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -126,6 +140,13 @@ footer a{color:#FFF}
   .times{max-height:none}
   .form{padding:24px 18px}
   .grid{grid-template-columns:1fr}
+  .intl{grid-template-columns:1fr;padding:22px 18px;gap:18px}
+  .zones,.zones tbody{display:block}
+  .zones tr{display:block;padding:11px 16px;border-top:1px solid var(--line)}
+  .zones tr:first-child{border-top:0}
+  .zones tr.you{background:#FBF6E9}
+  .zones th,.zones td{display:block;padding:0;border:0;text-align:left;background:none !important}
+  .zones td{margin-top:2px}
   .site-head .in{padding:12px 18px}
   .site-head img{height:40px}
 }
@@ -189,7 +210,8 @@ footer a{color:#FFF}
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required aria-describedby="e-company"><span class="err" id="e-company"></span></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-        <div class="field"><label for="f-phone">Phone number Ali should call</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 123 4567" aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
+        <div class="field"><label for="f-country">Calling from</label><select id="f-country" name="country" autocomplete="country-name"><option value="United States">United States</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Qatar">Qatar</option><option value="Kuwait">Kuwait</option><option value="Bahrain">Bahrain</option><option value="Oman">Oman</option><option value="Jordan">Jordan</option><option value="Lebanon">Lebanon</option><option value="Egypt">Egypt</option><option value="Canada">Canada</option><option value="United Kingdom">United Kingdom</option><option value="Other">Another country</option></select></div>
+        <div class="field"><label for="f-phone">Phone number Ali should call</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 123 4567" aria-describedby="h-phone e-phone"><span class="hint" id="h-phone">Include your country code. A WhatsApp number works too.</span><span class="err" id="e-phone"></span></div>
         <div class="field full"><label for="f-topic">What would you like to cover? <span class="opt">(optional)</span></label><textarea id="f-topic" name="topic" maxlength="1000" placeholder="For example: MOQs, pricing tiers, export documents for the UAE"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
@@ -207,6 +229,21 @@ footer a{color:#FFF}
       <div class="actions" id="doneActions" style="justify-content:center"></div>
     </div>
   </div>
+
+  <section class="intl" aria-labelledby="intl-title">
+    <div>
+      <h2 id="intl-title">Calling from the UAE or another country?</h2>
+      <p>You’re welcome to book from anywhere. The calendar shows each time in your own time zone as well as Eastern Time, so you can pick what suits you.</p>
+      <p>Choose your country in the form and enter your number with its country code, for example +971 for the UAE or +966 for Saudi Arabia. Ali will call you on it, or on WhatsApp if you prefer.</p>
+      <p>None of the times work where you are? Use “Email instead” at the top of the page and Ali will arrange another time with you.</p>
+    </div>
+    <div>
+      <table class="zones" id="zones" aria-describedby="zonesCap">
+        <tbody></tbody>
+      </table>
+      <p class="zcap" id="zonesCap">Call hours, Monday to Friday Eastern Time.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -244,6 +281,50 @@ footer a{color:#FFF}
     return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2], 12)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ---------- Call hours in other regions ----------
+  (function zones() {
+    var list = [
+      ["United States, Eastern", "America/New_York"],
+      ["United States, Central", "America/Chicago"],
+      ["United States, Pacific", "America/Los_Angeles"],
+      ["United Kingdom", "Europe/London"],
+      ["United Arab Emirates", "Asia/Dubai"],
+      ["Saudi Arabia, Qatar, Kuwait", "Asia/Riyadh"],
+      ["Egypt", "Africa/Cairo"]
+    ];
+    if (!list.some(function (z) { return fmt(new Date(), z[1], { timeZoneName: "short" }) === fmt(new Date(), viewerTZ, { timeZoneName: "short" }); })) {
+      list.push(["Your time zone", viewerTZ]);
+    }
+    // Today's 12 PM and 6 PM Eastern, worked out for the current daylight-saving rules.
+    var k = keyOf(new Date().toISOString()).split("-");
+    function etToDate(h) {
+      var guess = Date.UTC(+k[0], +k[1] - 1, +k[2], h);
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(guess)).forEach(function (x) { p[x.type] = x.value; });
+      return new Date(guess + (h - +p.hour) * 3600000);
+    }
+    var a = etToDate(12), b = etToDate(18);
+    var body = document.querySelector("#zones tbody");
+    var ownShort = fmt(new Date(), viewerTZ, { timeZoneName: "short" });
+    list.forEach(function (z) {
+      var tr = el("tr");
+      if (fmt(new Date(), z[1], { timeZoneName: "short" }) === ownShort) tr.className = "you";
+      var th = el("th", null, z[0]); th.scope = "row";
+      var day = function (d) { return fmt(d, z[1], { weekday: "short" }); };
+      var range = fmt(a, z[1], { hour: "numeric", minute: "2-digit" }) + " – " + fmt(b, z[1], { hour: "numeric", minute: "2-digit" });
+      if (day(a) !== day(b)) range += " (next day)";
+      tr.appendChild(th); tr.appendChild(el("td", null, range));
+      body.appendChild(tr);
+    });
+    $("zonesCap").textContent = "Call hours, Monday to Friday Eastern Time." + (document.querySelector("#zones tr.you") ? " Your time zone is highlighted." : "");
+  })();
+
+  // Pre-pick the country from the visitor's time zone.
+  var tzCountry = { "Asia/Dubai": "United Arab Emirates", "Asia/Riyadh": "Saudi Arabia", "Asia/Qatar": "Qatar", "Asia/Kuwait": "Kuwait", "Asia/Bahrain": "Bahrain", "Asia/Muscat": "Oman", "Asia/Amman": "Jordan", "Asia/Beirut": "Lebanon", "Africa/Cairo": "Egypt", "Europe/London": "United Kingdom" };
+  if (tzCountry[viewerTZ]) $("f-country").value = tzCountry[viewerTZ];
+  else if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns)/.test(viewerTZ)) $("f-country").value = "Canada";
+  else if (!/^America\//.test(viewerTZ)) $("f-country").value = "Other";
 
   // ---------- Cancel mode ----------
   var cancelCode = new URLSearchParams(location.search).get("cancel");
@@ -385,7 +466,7 @@ footer a{color:#FFF}
     ev.preventDefault();
     $("formAlert").textContent = "";
     var data = { start: selectedSlot };
-    ["name", "company", "email", "phone", "topic", "website"].forEach(function (n) { data[n] = $("f-" + n).value; });
+    ["name", "company", "email", "phone", "country", "topic", "website"].forEach(function (n) { data[n] = $("f-" + n).value; });
     var local = {};
     if (!data.name.trim()) local.name = "Enter your name.";
     if (!data.company.trim()) local.company = "Enter your company.";
